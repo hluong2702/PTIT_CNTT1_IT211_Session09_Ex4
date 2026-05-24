@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- 1. CẤU HÌNH CHO MÔI TRƯỜNG DEV -->
+    <springProfile name="dev">
+        <appender name="Console" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            </encoder>
+        </appender>
+
+        <!-- Log của bên thứ 3 (Spring) giữ ở mức INFO để tránh rác console -->
+        <root level="INFO">
+            <appender-ref ref="Console" />
+        </root>
+        <!-- Chỉ bật mức DEBUG cho package ứng dụng của bạn -->
+        <logger name="com.example.ss09ex04" level="DEBUG" additivity="false">
+            <appender-ref ref="Console" />
+        </logger>
+    </springProfile>
+
+    <!-- 2. CẤU HÌNH CHO MÔI TRƯỜNG PROD -->
+    <springProfile name="prod">
+        <appender name="RollingFile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>app.log</file>
+            <append>true</append>
+            <encoder>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            </encoder>
+
+            <!-- Cơ chế cắt file (Rotation) đáp ứng: vượt 10MB hoặc tối đa 30 ngày -->
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>logs/app-%d{yyyy-MM-8d}.%i.log.gz</fileNamePattern>
+                <maxFileSize>10MB</maxFileSize>
+                <maxHistory>30</maxHistory>
+                <totalSizeCap>2GB</totalSizeCap>
+            </rollingPolicy>
+        </appender>
+
+        <!-- Môi trường Prod chỉ log từ mức INFO trở lên -->
+        <root level="INFO">
+            <appender-ref ref="RollingFile" />
+        </root>
+    </springProfile>
+
+</configuration>

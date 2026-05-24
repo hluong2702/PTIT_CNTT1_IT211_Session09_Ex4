@@ -1,0 +1,1 @@
+Việc sử dụng `<springProfile>` trong `logback-spring.xml` cho phép ứng dụng tự động chuyển đổi cấu hình dựa trên biến môi trường (`SPRING_PROFILES_ACTIVE`) mà không cần sửa code, đảm bảo tính linh hoạt và an toàn cho hệ thống.
